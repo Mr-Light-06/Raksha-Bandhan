@@ -1,0 +1,1191 @@
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    font-family: "DM Sans", sans-serif;
+    overflow: hidden;
+    color: white;
+}
+
+
+/* =====================================================
+   SCREENS
+===================================================== */
+
+.screen {
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: scale(1.05);
+
+    transition:
+        opacity 0.6s ease,
+        transform 0.6s ease,
+        visibility 0.6s ease;
+}
+
+.screen.active {
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: scale(1);
+
+    z-index: 10;
+}
+
+
+/* =====================================================
+   PINK BACKGROUNDS
+===================================================== */
+
+.screen-1 {
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            #ffc7dc,
+            transparent 32%
+        ),
+        linear-gradient(
+            135deg,
+            #ec82ad,
+            #bd5590
+        );
+}
+
+.screen-2 {
+    background:
+        radial-gradient(
+            circle at 80% 20%,
+            #ffd0df,
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #d76c9d,
+            #a44680
+        );
+}
+
+.screen-3 {
+    background:
+        radial-gradient(
+            circle at 20% 80%,
+            #ffd1e1,
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #e18aaa,
+            #ad578d
+        );
+}
+
+.screen-4 {
+    background:
+        radial-gradient(
+            circle at 80% 80%,
+            #ffc6dc,
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #d477a2,
+            #965180
+        );
+}
+
+.screen-5 {
+    background:
+        radial-gradient(
+            circle at 50% 20%,
+            #ffd4e5,
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #ca679a,
+            #8e477d
+        );
+}
+
+.screen-6 {
+    background:
+        radial-gradient(
+            circle at center,
+            #f6b4d3,
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #c4639d,
+            #774276
+        );
+}
+
+.screen-7 {
+    background:
+        radial-gradient(
+            circle at center,
+            #ffc9df,
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #df78a8,
+            #974b85
+        );
+}
+
+
+/* =====================================================
+   FLOATING DECORATIONS
+===================================================== */
+
+.floating-decoration {
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 50;
+
+    overflow: hidden;
+}
+
+.floating-decoration span {
+    position: absolute;
+
+    color: rgba(255, 255, 255, 0.55);
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    animation:
+        heartFloat 7s ease-in-out infinite;
+
+    text-shadow:
+        0 0 15px
+        rgba(255, 210, 225, 0.35);
+}
+
+
+/* Individual heart positions */
+
+.floating-decoration span:nth-child(1) {
+    top: 12%;
+    left: 8%;
+    font-size: 20px;
+}
+
+.floating-decoration span:nth-child(2) {
+    top: 22%;
+    right: 12%;
+    font-size: 16px;
+    animation-delay: 1s;
+}
+
+.floating-decoration span:nth-child(3) {
+    bottom: 18%;
+    left: 14%;
+    font-size: 24px;
+    animation-delay: 2s;
+}
+
+.floating-decoration span:nth-child(4) {
+    bottom: 12%;
+    right: 10%;
+    font-size: 18px;
+    animation-delay: 3s;
+}
+
+.floating-decoration span:nth-child(5) {
+    top: 40%;
+    left: 5%;
+    font-size: 15px;
+    animation-delay: 1.5s;
+}
+
+.floating-decoration span:nth-child(6) {
+    top: 34%;
+    right: 6%;
+    font-size: 22px;
+    animation-delay: 2.5s;
+}
+
+.floating-decoration span:nth-child(7) {
+    bottom: 35%;
+    left: 28%;
+    font-size: 14px;
+    animation-delay: 3.5s;
+}
+
+.floating-decoration span:nth-child(8) {
+    top: 15%;
+    right: 32%;
+    font-size: 13px;
+    animation-delay: 4s;
+}
+
+
+@keyframes heartFloat {
+
+    0%,
+    100% {
+        transform:
+            translateY(0)
+            rotate(-8deg);
+
+        opacity: 0.35;
+    }
+
+    50% {
+        transform:
+            translateY(-28px)
+            rotate(8deg);
+
+        opacity: 0.8;
+    }
+}
+
+
+/* =====================================================
+   CARD
+===================================================== */
+
+.card {
+    width: min(680px, 94vw);
+
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    padding: 48px 40px;
+
+    text-align: center;
+
+    border-radius: 28px;
+
+    /* Deep burgundy / dusty rose */
+    background:
+        linear-gradient(
+            145deg,
+            rgba(73, 22, 48, 0.94),
+            rgba(94, 29, 57, 0.92),
+            rgba(68, 20, 45, 0.95)
+        );
+
+    border:
+        1px solid
+        rgba(255, 225, 235, 0.35);
+
+    box-shadow:
+        0 30px 80px
+        rgba(55, 8, 35, 0.45),
+
+        inset 0 1px 0
+        rgba(255, 255, 255, 0.12),
+
+        inset 0 0 50px
+        rgba(255, 150, 190, 0.06);
+
+    backdrop-filter: blur(10px);
+
+    -webkit-backdrop-filter: blur(10px);
+
+    animation:
+        cardIn 0.7s ease;
+}
+
+
+/* =====================================================
+   TEXT
+===================================================== */
+
+.eyebrow {
+    position: relative;
+
+    z-index: 5;
+
+    font-size: 10px;
+
+    letter-spacing: 4px;
+
+    line-height: 1.5;
+
+    color:
+        rgba(255, 255, 255, 0.88);
+
+    margin-bottom: 26px;
+
+    white-space: nowrap;
+}
+
+.name {
+    position: relative;
+
+    z-index: 2;
+
+    font-family:
+        "Great Vibes",
+        cursive;
+
+    font-size:
+        clamp(90px, 17vw, 165px);
+
+    font-weight: 400;
+
+    line-height: 0.95;
+
+    margin-top: 0;
+
+    margin-bottom: 30px;
+
+    text-shadow:
+        0 15px 40px
+        rgba(70, 10, 50, 0.35);
+}
+
+.card h2 {
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size:
+        clamp(45px, 8vw, 70px);
+
+    font-weight: 500;
+
+    line-height: 1;
+
+    margin-bottom: 22px;
+}
+
+.description {
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    color: #ffffff;
+}
+
+.small-message {
+    font-size: 12px;
+
+    margin-top: 15px;
+
+    color: rgba(255, 255, 255, 0.82);
+}
+.tiny {
+    margin-top: 45px;
+
+    font-size: 8px;
+
+    letter-spacing: 3px;
+
+    color: rgba(255, 255, 255, 0.65);
+}
+
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+button {
+    font-family:
+        "DM Sans",
+        sans-serif;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.primary-btn {
+    padding:
+        15px 26px;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.5);
+
+    border-radius: 50px;
+
+    background:
+        rgba(255, 255, 255, 0.17);
+
+    color: white;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    margin-top: 30px;
+}
+
+.primary-btn:hover {
+    transform:
+        translateY(-4px);
+
+    background:
+        rgba(255, 255, 255, 0.3);
+
+    box-shadow:
+        0 12px 30px
+        rgba(60, 10, 50, 0.2);
+}
+
+.secondary-btn {
+    padding:
+        14px 23px;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.25);
+
+    border-radius: 50px;
+
+    background:
+        rgba(255, 255, 255, 0.06);
+
+    color:
+        rgba(255, 255, 255, 0.7);
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    margin-top: 30px;
+}
+
+.secondary-btn:hover {
+    transform:
+        translateY(-3px);
+
+    background:
+        rgba(255, 255, 255, 0.16);
+
+    color: white;
+}
+
+.button-group {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+}
+
+.back-btn {
+    display: block;
+
+    margin:
+        18px auto 0;
+
+    padding: 8px 15px;
+
+    border: none;
+
+    background: transparent;
+
+    color:
+        rgba(255, 255, 255, 0.55);
+
+    font-size: 9px;
+
+    letter-spacing: 1px;
+}
+
+.back-btn:hover {
+    color: white;
+
+    transform:
+        translateX(-3px);
+}
+
+.navigation {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 15px;
+}
+
+.navigation .back-btn {
+    margin-top: 30px;
+}
+
+
+/* =====================================================
+   HEART / EMOJI
+===================================================== */
+
+.icon {
+    font-size: 70px;
+
+    margin-bottom: 10px;
+
+    animation:
+        heartbeat 2s infinite;
+}
+
+.big-emoji {
+    font-size: 70px;
+
+    margin-bottom: 15px;
+
+    animation:
+        angry 1.2s infinite;
+}
+
+@keyframes heartbeat {
+
+    50% {
+        transform:
+            scale(1.15);
+    }
+}
+
+@keyframes angry {
+
+    0%,
+    100% {
+        transform:
+            rotate(-5deg);
+    }
+
+    50% {
+        transform:
+            rotate(5deg);
+    }
+}
+
+
+/* =====================================================
+   PHOTO SECTION
+===================================================== */
+
+.memories-card {
+    width:
+        min(900px, 95vw);
+}
+
+.photo-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 15px;
+
+    margin-top: 25px;
+}
+
+.photo-box {
+    height: 200px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 16px;
+
+    background:
+        rgba(255, 255, 255, 0.1);
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.35);
+
+    transition:
+        transform 0.3s ease;
+}
+
+.photo-box:hover {
+    transform:
+        translateY(-6px);
+}
+
+.photo-box img {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    z-index: 2;
+}
+
+.photo-box span {
+    font-size: 9px;
+
+    letter-spacing: 3px;
+
+    color:
+        rgba(255, 255, 255, 0.45);
+}
+
+
+/* =====================================================
+   OPTIONAL PHOTO UPLOAD
+===================================================== */
+
+.upload-section {
+    margin-top: 18px;
+
+    padding: 15px;
+
+    border:
+        1px dashed
+        rgba(255, 255, 255, 0.35);
+
+    border-radius: 15px;
+
+    background:
+        rgba(255, 255, 255, 0.05);
+}
+
+.upload-section p {
+    font-size: 11px;
+}
+
+.upload-section small {
+    display: block;
+
+    font-size: 8px;
+
+    opacity: 0.5;
+
+    margin-top: 3px;
+}
+
+.upload-btn {
+    display: inline-block;
+
+    margin-top: 10px;
+
+    padding:
+        9px 18px;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.3);
+
+    border-radius: 30px;
+
+    background:
+        rgba(255, 255, 255, 0.1);
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+    cursor: pointer;
+}
+
+.upload-btn:hover {
+    background:
+        rgba(255, 255, 255, 0.25);
+}
+
+.upload-btn input {
+    display: none;
+}
+
+#photo-preview img {
+    display: block;
+
+    width:
+        min(200px, 70vw);
+
+    max-height: 220px;
+
+    object-fit: cover;
+
+    margin:
+        15px auto 0;
+
+    border-radius: 14px;
+
+    border:
+        2px solid
+        rgba(255, 255, 255, 0.4);
+}
+
+
+/* =====================================================
+   LETTER
+===================================================== */
+
+.letter-card {
+    width:
+        min(680px, 94vw);
+}
+
+.letter {
+    text-align: left;
+
+    padding: 30px;
+
+    border-radius: 14px;
+
+    background:
+        #fff8f3;
+
+    color:
+        #59414e;
+
+    box-shadow:
+        0 20px 50px
+        rgba(60, 10, 40, 0.2);
+}
+
+.letter-title {
+    text-align: center;
+
+    font-size: 9px !important;
+
+    letter-spacing: 4px;
+
+    color:
+        #a7758b !important;
+
+    margin-bottom: 22px;
+}
+
+.letter p {
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 18px;
+
+    line-height: 1.45;
+
+    margin-bottom: 15px;
+
+    color:
+        #59414e;
+}
+
+.letter .signature {
+    text-align: right;
+
+    font-family:
+        "Great Vibes",
+        cursive;
+
+    font-size: 31px;
+
+    color:
+        #745568;
+
+    margin-top: 25px;
+}
+
+
+/* =====================================================
+   GIFT
+===================================================== */
+
+.gift {
+    width: 190px;
+
+    height: 190px;
+
+    margin:
+        15px auto;
+
+    position: relative;
+
+    cursor: pointer;
+
+    animation:
+        giftFloat 2.5s infinite ease-in-out;
+}
+
+@keyframes giftFloat {
+
+    50% {
+        transform:
+            translateY(-10px);
+    }
+}
+
+.gift-glow {
+    position: absolute;
+
+    inset: 0;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 255, 255, 0.35),
+            transparent 65%
+        );
+
+    animation:
+        glow 2s infinite;
+}
+
+@keyframes glow {
+
+    50% {
+        transform:
+            scale(1.2);
+    }
+}
+
+.gift-box {
+    position: absolute;
+
+    width: 110px;
+
+    height: 75px;
+
+    left: 40px;
+
+    bottom: 30px;
+
+    border-radius: 6px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #b36b99,
+            #704572
+        );
+
+    box-shadow:
+        0 20px 35px
+        rgba(50, 5, 40, 0.3);
+}
+
+.gift-lid {
+    position: absolute;
+
+    width: 125px;
+
+    height: 28px;
+
+    left: -8px;
+
+    top: -28px;
+
+    border-radius: 6px;
+
+    background:
+        #cb83a8;
+}
+
+.ribbon {
+    position: absolute;
+
+    background:
+        rgba(255, 255, 255, 0.22);
+}
+
+.vertical {
+    width: 18px;
+
+    height: 75px;
+
+    left: 46px;
+
+    top: 0;
+}
+
+.horizontal {
+    width: 110px;
+
+    height: 13px;
+
+    left: 0;
+
+    top: 35px;
+}
+
+.bow {
+    position: absolute;
+
+    width: 40px;
+
+    height: 28px;
+
+    top: -52px;
+
+    background:
+        #d592b2;
+
+    border-radius:
+        50% 50% 5px 50%;
+}
+
+.bow-left {
+    left: 22px;
+}
+
+.bow-right {
+    right: 22px;
+
+    transform:
+        scaleX(-1);
+}
+
+
+/* =====================================================
+   FINAL SCREEN
+===================================================== */
+
+.final-content {
+    text-align: center;
+
+    width:
+        min(850px, 94vw);
+
+    padding: 30px;
+}
+
+.hearts {
+    font-size: 24px;
+
+    margin-bottom: 25px;
+
+    animation:
+        sparkle 2s infinite;
+}
+
+@keyframes sparkle {
+
+    50% {
+        transform:
+            scale(1.12);
+    }
+}
+.name {
+    font-family: 'Great Vibes', cursive;
+    font-size: 75px;
+    font-weight: 400;
+    color: #ffffff;
+    line-height: 1.1;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.final-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: 75px;
+    font-weight: 400;
+    color: #ffffff;
+    line-height: 1.1;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.final-text {
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size:
+        clamp(20px, 3vw, 25px);
+
+    line-height: 1.45;
+
+    color:
+        rgba(255, 255, 255, 0.9);
+
+    margin-bottom: 15px;
+}
+
+.divider {
+    width: 70px;
+
+    height: 1px;
+
+    margin:
+        30px auto 20px;
+
+    background:
+        rgba(255, 255, 255, 0.5);
+}
+
+.final-signature {
+    font-family:
+        "Great Vibes",
+        cursive;
+
+    font-size: 34px;
+}
+
+.restart-btn {
+    margin-top: 35px;
+
+    border: none;
+
+    background: transparent;
+
+    color:
+        rgba(255, 255, 255, 0.5);
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+}
+
+.restart-btn:hover {
+    color: white;
+
+    transform:
+        translateY(-2px);
+}
+
+
+/* =====================================================
+   CONFETTI
+===================================================== */
+
+#confetti {
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 100;
+}
+
+.confetti-piece {
+    position: absolute;
+
+    top: -30px;
+
+    font-size: 15px;
+
+    animation:
+        confettiFall 4s linear forwards;
+}
+
+@keyframes confettiFall {
+
+    to {
+        transform:
+            translateY(110vh)
+            rotate(720deg);
+
+        opacity: 0;
+    }
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 700px) {
+
+    .card {
+        padding:
+            35px 20px;
+    }
+
+    .photo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .photo-box {
+        height: 170px;
+    }
+
+    .letter {
+        padding: 22px;
+    }
+
+    .letter p {
+        font-size: 17px;
+    }
+
+    .button-group {
+        flex-direction: column;
+
+        align-items: center;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        width:
+            min(230px, 80vw);
+    }
+
+    .navigation {
+        flex-wrap: wrap;
+    }
+}
+.screen-1 .eyebrow {
+    margin-bottom: 30px;
+
+    color:
+        rgba(255, 255, 255, 0.92);
+}
+
+.screen-1 .name {
+    margin-bottom: 32px;
+}
+
+.name,
+.final-name {
+    font-family: 'Great Vibes', cursive !important;
+    font-size: 75px !important;
+    font-weight: 400 !important;
+    line-height: 1.1 !important;
+    color: #ffffff !important;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.05);
+}

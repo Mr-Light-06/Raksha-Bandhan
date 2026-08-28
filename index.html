@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>For Gungun ♡</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="Css/style.css">
+</head>
+
+<body>
+
+    <!-- Floating decorations -->
+    <div class="floating-decoration">
+
+    <span>♡</span>
+    <span>♡</span>
+    <span>♥</span>
+    <span>♡</span>
+    <span>♥</span>
+    <span>♡</span>
+    <span>♡</span>
+    <span>♥</span>
+
+</div>
+
+
+    <!-- ==================================================
+         SCREEN 1
+    =================================================== -->
+
+    <section class="screen screen-1 active">
+
+        <div class="card">
+
+            <p class="eyebrow">
+                A LITTLE SOMETHING FOR
+            </p>
+
+            <h1 class="name">
+                Gungun
+            </h1>
+
+            <p class="description">
+                I made something special<br>
+                just for you.
+            </p>
+
+            <div class="button-group">
+
+                <button
+                    class="primary-btn"
+                    onclick="goToScreen('screen3')">
+                    YES, OPEN IT ♡
+                </button>
+
+                <button
+                    class="secondary-btn"
+                    onclick="goToScreen('screen2')">
+                    NO 😒
+                </button>
+
+            </div>
+
+            <p class="tiny">
+                ✦ made especially for you ✦
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==================================================
+         SCREEN 2 — HOW DARE YOU
+    =================================================== -->
+
+    <section class="screen screen-2">
+
+        <div class="card angry-card">
+
+            <div class="big-emoji">
+                😤
+            </div>
+
+            <p class="eyebrow">
+                EXCUSE ME?!
+            </p>
+
+            <h2>
+                HOW DARE YOU!
+            </h2>
+
+            <p class="description">
+                You really clicked<br>
+                the "NO" button? 😭
+            </p>
+
+            <p class="small-message">
+                I spent time making this for you!
+            </p>
+
+            <button
+                class="primary-btn"
+                onclick="goToScreen('screen1')">
+                OKAY OKAY 😭
+            </button>
+
+            <button
+                class="back-btn"
+                onclick="goBack()">
+                ← GO BACK
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==================================================
+         SCREEN 3 — INTRO
+    =================================================== -->
+
+    <section class="screen screen-3">
+
+        <div class="card">
+
+            <div class="icon">
+                ♡
+            </div>
+
+            <p class="eyebrow">
+                WELCOME
+            </p>
+
+            <h2>
+                Hey Gungun...
+            </h2>
+
+            <p class="description">
+                Okay, now that you're here...
+                <br><br>
+                there's something I wanted
+                you to see.
+            </p>
+
+            <button
+                class="primary-btn"
+                onclick="goToScreen('screen4')">
+                LET'S GO →
+            </button>
+
+            <button
+                class="back-btn"
+                onclick="goBack()">
+                ← GO BACK
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==================================================
+         SCREEN 4 — MEMORIES
+    =================================================== -->
+
+    <section class="screen screen-4">
+
+        <div class="card memories-card">
+
+            <p class="eyebrow">
+                CHAPTER ONE
+            </p>
+
+            <h2>
+                Little Memories
+            </h2>
+
+            <p class="description">
+                A few little moments worth keeping.
+            </p>
+
+
+            <!-- PHOTO AREA -->
+
+            <div class="photo-grid">
+
+                <div class="photo-box">
+
+                    <img
+                        src="images/photo1.jpeg"
+                        alt="Memory 1"
+                        onerror="this.style.display='none'">
+
+                    <span>
+                        MEMORY 01
+                    </span>
+
+                </div>
+
+
+                <div class="photo-box">
+
+                    <img
+                        src="images/photo2.jpeg"
+                        alt="Memory 2"
+                        onerror="this.style.display='none'">
+
+                    <span>
+                        MEMORY 02
+                    </span>
+
+                </div>
+
+
+                <div class="photo-box">
+
+                    <img
+                        src="images/photo3.jpeg"
+                        alt="Memory 3"
+                        onerror="this.style.display='none'">
+
+                    <span>
+                        MEMORY 03
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- OPTIONAL PHOTO -->
+
+            <div class="upload-section">
+
+                <p>
+                    Want to add your own photo?
+                </p>
+
+                <small>
+                    Completely optional ♡
+                </small>
+
+                <label class="upload-btn">
+
+                    + ADD PHOTO
+
+                    <input
+                        type="file"
+                        accept="image/*"
+                        onchange="previewPhoto(event)">
+
+                </label>
+
+                <div id="photo-preview"></div>
+
+            </div>
+
+
+            <div class="navigation">
+
+                <button
+                    class="back-btn"
+                    onclick="goBack()">
+                    ← BACK
+                </button>
+
+                <button
+                    class="primary-btn"
+                    onclick="goToScreen('screen5')">
+                    NEXT →
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==================================================
+         SCREEN 5 — LETTER
+    =================================================== -->
+
+    <section class="screen screen-5">
+
+        <div class="card letter-card">
+
+            <p class="eyebrow">
+                CHAPTER TWO
+            </p>
+
+            <h2>
+                A Little Letter
+            </h2>
+
+
+            <div class="letter">
+
+                <p class="letter-title">
+                    DEAR GUNGUN,
+                </p>
+
+                <p>
+                    Some people make ordinary days
+                    feel a little more memorable.
+                </p>
+
+                <p>
+                    So instead of sending you just
+                    another normal message, I thought
+                    I'd make something you could
+                    actually keep.
+                </p>
+
+                <p>
+                    Keep laughing, keep being yourself,
+                    and keep making the people around
+                    you smile.
+                </p>
+
+                <p>
+                    And yes, your brother actually
+                    spent time making a whole website
+                    for you. 😂
+                </p>
+
+                <p class="signature">
+                    Your Brother ♡
+                </p>
+
+            </div>
+
+
+            <div class="navigation">
+
+                <button
+                    class="back-btn"
+                    onclick="goBack()">
+                    ← BACK
+                </button>
+
+                <button
+                    class="primary-btn"
+                    onclick="goToScreen('screen6')">
+                    THERE'S MORE →
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==================================================
+         SCREEN 6 — SURPRISE
+    =================================================== -->
+
+    <section class="screen screen-6">
+
+        <div class="card">
+
+            <p class="eyebrow">
+                CHAPTER THREE
+            </p>
+
+            <h2>
+                One Last Thing...
+            </h2>
+
+            <p class="description">
+                You made it this far.
+                <br>
+                So there's one last surprise.
+            </p>
+
+
+            <!-- GIFT -->
+
+            <div
+                class="gift"
+                onclick="openGift()">
+
+                <div class="gift-glow"></div>
+
+                <div class="gift-box">
+
+                    <div class="gift-lid"></div>
+
+                    <div class="ribbon vertical"></div>
+
+                    <div class="ribbon horizontal"></div>
+
+                    <div class="bow bow-left"></div>
+
+                    <div class="bow bow-right"></div>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="primary-btn"
+                onclick="openGift()">
+                OPEN SURPRISE ✨
+            </button>
+
+
+            <br>
+
+            <button
+                class="back-btn"
+                onclick="goBack()">
+                ← BACK
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==================================================
+         SCREEN 7 — FINAL
+    =================================================== -->
+
+    <section class="screen screen-7">
+
+        <div class="final-content">
+
+            <div class="hearts">
+    ♡　♥　♡
+</div>
+
+            <p class="eyebrow">
+                THIS WAS MADE FOR
+            </p>
+
+            <h2 class="final-name">
+                Gungun
+            </h2>
+
+            <p class="final-text">
+                I hope this little website
+                made you smile.
+            </p>
+
+            <p class="final-text">
+                Keep being yourself,
+                keep smiling,
+                and keep creating
+                beautiful memories.
+            </p>
+
+            <div class="divider"></div>
+
+            <p class="final-signature">
+                Your Brother ♡
+            </p>
+
+            <button
+                class="restart-btn"
+                onclick="restartWebsite()">
+                ↻ EXPERIENCE AGAIN
+            </button>
+
+        </div>
+
+        <div id="confetti"></div>
+
+    </section>
+
+
+    <!-- JavaScript -->
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
